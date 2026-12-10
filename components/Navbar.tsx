@@ -83,9 +83,9 @@ export function Navbar() {
             onClick={handleToggleTheme}
             className="relative flex h-8 w-[60px] cursor-pointer items-center overflow-hidden rounded-full p-0.5 ring-1 ring-amber-300/40 shadow-[0_0_10px_rgba(245,158,11,0.35)] transition-all"
           >
-            {/* Desert sunrise background image from ImgBB (flipped & cropped so camel shows on the left) */}
+            {/* Desert sunrise background image (flipped & cropped so camel shows on the left) */}
             <Image
-              src="https://i.ibb.co.com/v4JzqY5b/lightmode.jpg"
+              src="/images/lightmode.jpg"
               alt=""
               fill
               sizes="60px"
@@ -108,7 +108,7 @@ export function Navbar() {
             >
               {isDark ? (
                 <Image
-                  src="https://i.ibb.co.com/2Y89dYrn/sun.gif"
+                  src="/images/sun.gif"
                   alt="Sun"
                   width={22}
                   height={22}
