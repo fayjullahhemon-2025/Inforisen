@@ -89,8 +89,17 @@ export function HeroSection() {
         {/* Right Column: Layered Hero Artwork & Social Icons Card */}
         <div className="lg:col-span-6">
           <div className="relative mx-auto h-[410px] w-full max-w-[540px] sm:h-[500px]">
-            {/* Layer 1: Glowing orange sphere behind the person */}
-            <div className="pointer-events-none absolute top-[18%] right-[6%] z-0 size-[250px] rounded-full bg-gradient-to-b from-orange-500/85 via-orange-600/60 to-orange-900/20 shadow-[0_0_90px_rgba(249,115,22,0.45)] sm:top-[16%] sm:right-[5%] sm:size-[320px]" />
+            {/* Layer 1: Red moon behind the person */}
+            <div className="pointer-events-none absolute top-[14%] left-[50%] z-0 w-[330px] -translate-x-1/2 sm:top-[11%] sm:left-[50%] sm:w-[430px]">
+              <Image
+                src="/images/redmoon.png"
+                alt=""
+                width={642}
+                height={633}
+                priority
+                className="h-auto w-full object-contain"
+              />
+            </div>
 
             {/* Layer 2: Clipboard analytics card behind left side */}
             <div className="pointer-events-none absolute bottom-[16%] left-0 z-10 w-[195px] -rotate-12 drop-shadow-[0_16px_30px_rgba(0,0,0,0.45)] sm:bottom-[15%] sm:left-[2%] sm:w-[250px]">
@@ -126,26 +135,32 @@ export function HeroSection() {
               />
             </div>
 
-            {/* Layer 5: Foreground glassmorphic social platform bar */}
-            <div className="absolute bottom-[4%] left-1/2 z-40 flex w-[92%] max-w-[360px] -translate-x-1/2 flex-col items-center gap-2 sm:left-[54%] sm:w-auto">
-              <span className="text-sm font-semibold tracking-wide text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] sm:text-base">
-                Inforisen
-              </span>
+            {/* Layer 5: Foreground transparent glass Inforisen tab & social platform box */}
+            <div className="absolute bottom-[1%] left-1/2 z-40 flex w-[94%] max-w-[390px] -translate-x-1/2 flex-col items-center sm:left-[54%] sm:w-auto">
+              {/* Top lighter glass pill */}
+              <div className="relative z-10 -mb-3.5 rounded-2xl border border-white/25 bg-white/10 px-12 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_20px_rgba(0,0,0,0.18)] backdrop-blur-[3px] sm:px-16">
+                <span className="text-base font-bold tracking-wide text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)] sm:text-lg">
+                  Inforisen
+                </span>
+              </div>
 
-              <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-black/55 px-3 py-2 shadow-2xl backdrop-blur-md sm:gap-2.5 sm:px-4 sm:py-2.5">
+              {/* Bottom smoked-glass social icons box */}
+              <div className="flex items-center gap-3 rounded-[24px] border border-white/10 bg-[#141313]/55 px-6 pt-6 pb-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_14px_30px_rgba(0,0,0,0.35)] backdrop-blur-[1px] sm:gap-4 sm:px-8 sm:pt-7 sm:pb-4.5">
                 {socialIcons.map((icon) => (
-                  <div
+                  <a
                     key={icon.name}
-                    className="flex size-9 items-center justify-center transition-transform hover:scale-110 sm:size-11"
+
+                    aria-label={icon.name}
+                    className="flex size-10 items-center justify-center transition-transform duration-200 hover:-translate-y-0.5 hover:scale-110 sm:size-12"
                   >
                     <Image
                       src={icon.src}
                       alt={icon.name}
-                      width={44}
-                      height={44}
-                      className="size-full object-contain drop-shadow"
+                      width={48}
+                      height={48}
+                      className="size-full object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.4)]"
                     />
-                  </div>
+                  </a>
                 ))}
               </div>
             </div>
