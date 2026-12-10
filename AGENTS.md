@@ -1,3 +1,28 @@
+# AGENTS.md
+
+## Repo facts
+
+- Single Next.js 16.5.1 App Router app (no monorepo, no CI, no tests). Root `app/` is the only entrypoint; `@/*` maps to the repo root (tsconfig paths).
+- npm is the package manager (`package-lock.json`).
+- Commands:
+  - `npm run dev` — dev server (Turbopack)
+  - `npm run lint` — bare `eslint` flat config (ESLint 10); passes clean today
+  - `npx tsc --noEmit` — typecheck (no script exists in package.json); passes clean today
+  - `npm run build` — production build
+- Verification order: `npm run lint` → `npx tsc --noEmit` (add `npm run build` when touching routing or `next.config.ts`).
+
+## Next.js 16 specifics
+
+- The `nextjs-agent-rules` block below is authoritative: bundled docs live at `node_modules/next/dist/docs/` (start with `llms.txt`). APIs differ from older Next.js knowledge — read the relevant guide before writing code.
+- `LayoutProps<"/">` in `app/layout.tsx` is a global type generated into `.next/types`. Do not import it; it only exists after `next dev`/`next build` has run.
+- `next.config.ts` enables `cacheComponents` and `partialPrefetching` — caching/rendering semantics differ from default Next.js. Verify against the bundled docs before relying on caching or data access patterns.
+
+## Toolchain quirks
+
+- Tailwind CSS v4, configured CSS-first in `app/globals.css` (no `tailwind.config`). CSS is routed through the `@tailwindcss/turbopack` loader declared in `next.config.ts`.
+- shadcn style is `base-nova`: UI primitives come from `@base-ui/react`, **not Radix**. `components.json` defines aliases (`@/components`, `@/lib`, `@/hooks`); add components with the `shadcn` CLI rather than hand-porting Radix examples.
+- `cn` is the npm package `cn` — `lib/utils.ts` only re-exports it; existing components import `{ cn } from "cn"` directly.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
