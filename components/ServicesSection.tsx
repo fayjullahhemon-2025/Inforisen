@@ -187,27 +187,27 @@ export function ServicesSection() {
       {/* Subtle dark ambient radial texture */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(234,88,12,0.08),transparent_60%)]" />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* Top Centered Heading Block */}
         <div className="mx-auto max-w-3xl text-center">
           {/* 3-star sparkle ornament */}
-          <div className="mb-2 flex items-center justify-center gap-1.5 text-zinc-700 dark:text-white/90">
-            <SparkleStar className="size-2.5 opacity-65" />
+          <div className="mb-2 flex items-center justify-center gap-2 text-zinc-700 dark:text-white/90">
+            <SparkleStar className="size-2 opacity-60" />
             <SparkleStar className="size-4" />
-            <SparkleStar className="size-2.5 opacity-65" />
+            <SparkleStar className="size-2 opacity-60" />
           </div>
 
-          <div className="inline-flex items-center rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-1 text-xs font-medium text-orange-700 dark:bg-[#1a110b] dark:text-[#e5894f]">
+          <div className="inline-flex items-center rounded-full border border-orange-500/35 bg-orange-500/10 px-4 py-1 text-[11px] font-medium text-orange-700 dark:border-[#7c4322]/70 dark:bg-[#1a110b] dark:text-[#e5894f]">
             SMM Panel Services
           </div>
 
-          <h2 className="mt-4 font-mono text-2xl font-medium tracking-tight text-zinc-900 sm:text-3xl lg:text-[2.1rem] dark:text-white">
+          <h2 className="mt-4 text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl lg:text-[2rem] dark:text-white">
             Our Affordable{" "}
             <span className="text-[#e87938]">SMM Panel Services</span> for Your
             Brand Success
           </h2>
 
-          <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-zinc-600 sm:text-sm dark:text-zinc-400">
+          <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-zinc-600 sm:text-[13px] dark:text-zinc-400">
             Our social media marketing panel services cover every major platform
             at prices starting at $0.01. Resellers, creators, and businesses use
             our panel to grow their follower base, increase engagement, and
@@ -215,45 +215,59 @@ export function ServicesSection() {
           </p>
         </div>
 
-        {/* Platform Filter Tabs (2 centered rows on desktop, wraps cleanly on mobile) */}
-        <div className="mt-10 space-y-2.5">
-          {[row1Platforms, row2Platforms].map((row, rowIndex) => (
-            <div
-              key={rowIndex}
-              className="flex flex-wrap items-center justify-center gap-2.5"
-            >
-              {row.map((platform) => {
-                const isActive = platform.id === activePlatform.id
-                return (
-                  <button
-                    key={platform.id}
-                    type="button"
-                    onClick={() => setSelectedId(platform.id)}
-                    className={`inline-flex h-10 cursor-pointer items-center justify-center gap-2 px-4 text-xs font-medium transition-all sm:px-5 ${
-                      isActive
-                        ? orangeCtaClasses
-                        : "rounded-[10px] border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-orange-500/45 hover:text-zinc-950 dark:border-orange-500/20 dark:bg-[#111010] dark:text-zinc-300 dark:hover:border-orange-500/50 dark:hover:text-white"
+        {/* Platform Filter Tabs (Row 1 = 6 equal cols, Row 2 = 7 equal cols, flush with card width) */}
+        <div className="mt-9 space-y-3">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+            {row1Platforms.map((platform) => {
+              const isActive = platform.id === activePlatform.id
+              return (
+                <button
+                  key={platform.id}
+                  type="button"
+                  onClick={() => setSelectedId(platform.id)}
+                  className={`inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 px-3 text-xs font-medium whitespace-nowrap transition-all ${isActive
+                    ? orangeCtaClasses
+                    : "rounded-[10px] border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-orange-500/45 hover:text-zinc-950 dark:border-[#6e3d21]/60 dark:bg-[#111010] dark:text-zinc-300 dark:hover:border-orange-500/60 dark:hover:text-white"
                     }`}
-                  >
-                    <TabIcon platform={platform} />
-                    <span>{platform.name}</span>
-                  </button>
-                )
-              })}
-            </div>
-          ))}
+                >
+                  <TabIcon platform={platform} />
+                  <span>{platform.name}</span>
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+            {row2Platforms.map((platform) => {
+              const isActive = platform.id === activePlatform.id
+              return (
+                <button
+                  key={platform.id}
+                  type="button"
+                  onClick={() => setSelectedId(platform.id)}
+                  className={`inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 px-2.5 text-xs font-medium whitespace-nowrap transition-all ${isActive
+                    ? orangeCtaClasses
+                    : "rounded-[10px] border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-orange-500/45 hover:text-zinc-950 dark:border-[#6e3d21]/60 dark:bg-[#111010] dark:text-zinc-300 dark:hover:border-orange-500/60 dark:hover:text-white"
+                    }`}
+                >
+                  <TabIcon platform={platform} />
+                  <span>{platform.name}</span>
+                </button>
+              )
+            })}
+          </div>
         </div>
 
         {/* Featured Platform Showcase Card */}
-        <div className="mx-auto mt-8 max-w-5xl overflow-hidden rounded-2xl border border-orange-500/30 bg-zinc-50 shadow-lg dark:border-[#7c4322]/60 dark:bg-[#111010]">
-          <div className="grid items-center gap-6 lg:grid-cols-12">
+        <div className="mt-7 overflow-hidden rounded-2xl border border-orange-500/30 bg-zinc-50 shadow-lg dark:border-[#7c4322]/60 dark:bg-[#0e0d0d]">
+          <div className="grid items-center gap-4 lg:grid-cols-12">
             {/* Left Side: Layered Visual Collage */}
-            <div className="relative mx-auto h-[300px] w-full max-w-[440px] sm:h-[340px] lg:col-span-6">
+            <div className="relative mx-auto h-[300px] w-full max-w-[400px] sm:h-[350px] lg:col-span-6">
               {/* Orange rounded backdrop card behind person */}
-              <div className="pointer-events-none absolute bottom-0 left-1/2 z-0 h-[185px] w-[235px] -translate-x-1/2 rounded-t-2xl bg-gradient-to-br from-[#ff7b1c] via-[#ef5b14] to-[#b53d0c] shadow-[0_0_45px_rgba(249,115,22,0.3)] sm:h-[210px] sm:w-[270px]" />
+              <div className="pointer-events-none absolute bottom-0 left-[46%] z-0 h-[185px] w-[240px] -translate-x-1/2 rounded-t-2xl bg-gradient-to-br from-[#ff7b1c] via-[#ef5b14] to-[#a8380b] shadow-[0_0_50px_rgba(249,115,22,0.3)] sm:h-[210px] sm:w-[270px]" />
 
               {/* Heart notification bubble (top-left, behind person) */}
-              <div className="pointer-events-none absolute top-[18%] left-[10%] z-10 w-[84px] -rotate-12 drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)] sm:top-[16%] sm:left-[11%] sm:w-[104px]">
+              <div className="pointer-events-none absolute top-[15%] left-[6%] z-10 w-[104px] -rotate-12 drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)] sm:top-[13%] sm:left-[7%] sm:w-[122px]">
                 <Image
                   src="/images/love.png"
                   alt="Social engagement heart"
@@ -263,8 +277,8 @@ export function ServicesSection() {
                 />
               </div>
 
-              {/* 3D Facebook disc (top-right, behind person) */}
-              <div className="pointer-events-none absolute top-[13%] right-[4%] z-10 w-[120px] drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)] sm:top-[12%] sm:right-[3%] sm:w-[146px]">
+              {/* 3D Facebook disc (top-right, behind person & laptop) */}
+              <div className="pointer-events-none absolute top-[11%] right-[4%] z-10 w-[132px] rotate-6 drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)] sm:top-[10%] sm:right-[3%] sm:w-[158px]">
                 <Image
                   src="/images/fbSocial.png"
                   alt="Facebook 3D icon"
@@ -274,8 +288,8 @@ export function ServicesSection() {
                 />
               </div>
 
-              {/* Person holding laptop (center foreground) */}
-              <div className="pointer-events-none absolute bottom-0 left-[46%] z-20 w-[190px] -translate-x-1/2 sm:w-[222px]">
+              {/* Person holding laptop (center-left foreground) */}
+              <div className="pointer-events-none absolute bottom-0 left-[42%] z-20 w-[198px] -translate-x-1/2 sm:w-[230px]">
                 <Image
                   src="/images/person2.png"
                   alt="Representative with laptop"
@@ -285,8 +299,8 @@ export function ServicesSection() {
                 />
               </div>
 
-              {/* Target with arrow (bottom-left foreground, flipped to point up-left) */}
-              <div className="pointer-events-none absolute bottom-[2%] left-[5%] z-30 w-[108px] drop-shadow-[0_12px_22px_rgba(0,0,0,0.45)] sm:left-[6%] sm:w-[126px]">
+              {/* Target with arrow (bottom-left foreground, sized/offset to compensate for PNG transparent padding) */}
+              <div className="pointer-events-none absolute -bottom-6 left-0 z-30 w-[148px] drop-shadow-[0_12px_22px_rgba(0,0,0,0.45)] sm:-bottom-8 sm:left-[1%] sm:w-[174px]">
                 <Image
                   src="/images/target.png"
                   alt="Targeted marketing"
@@ -296,8 +310,8 @@ export function ServicesSection() {
                 />
               </div>
 
-              {/* 3D Orange & White Rocket (bottom-right foreground) */}
-              <div className="pointer-events-none absolute right-[5%] bottom-0 z-30 w-[76px] drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)] sm:right-[6%] sm:w-[88px]">
+              {/* 3D Orange & White Rocket (bottom-right foreground, sized to compensate for PNG horizontal padding) */}
+              <div className="pointer-events-none absolute -right-2 -bottom-2 z-30 w-[124px] drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)] sm:-right-1 sm:-bottom-2.5 sm:w-[148px]">
                 <Image
                   src="/images/rocket.png"
                   alt="Fast growth rocket"
