@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, Lock } from "lucide-react"
 
@@ -61,9 +62,9 @@ const steps: Step[] = [
 const orangeCtaClasses =
   "gap-2 rounded-[10px] border-[1.5px] border-[#ffd6bc]/90 bg-gradient-to-b from-[#ff9b57] via-[#fb782c] to-[#ec5818] font-medium text-white shadow-[inset_0_1px_2px_rgba(255,255,255,0.65),0_0_22px_rgba(249,115,22,0.55)] hover:from-[#ffa76b] hover:via-[#fc853d] hover:to-[#f06526]"
 
-// Subtle repeating circle grid pattern inside dark step cards
-const cardDotPattern = {
-  backgroundImage: `url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='12' cy='12' r='10' fill='rgba(255,255,255,0.035)'/%3E%3C/svg%3E")`,
+// Edge-to-edge touching circles creating negative-space 4-point stars between them
+const cardCircleStarPattern = {
+  backgroundImage: `url("data:image/svg+xml,%3Csvg width='22' height='22' viewBox='0 0 22 22' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='11' cy='11' r='11' fill='rgba(255,255,255,0.045)'/%3E%3C/svg%3E")`,
 }
 
 function SparkleStar({ className }: { className?: string }) {
@@ -85,36 +86,16 @@ export function HowItWorksSection() {
       id="how-it-works"
       className="relative overflow-hidden bg-zinc-50 py-16 sm:py-24 dark:bg-[#040404]"
     >
-      {/* Subtle warm ambient globe glow behind the step cards */}
-      <div className="pointer-events-none absolute top-[54%] left-1/2 size-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange-500/10 blur-[100px] dark:bg-[#9e4716]/20" />
-
-      {/* Faint orbital rings & nodes behind the grid */}
-      <svg
-        viewBox="0 0 800 520"
-        fill="none"
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[56%] left-1/2 w-[780px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-20 dark:opacity-35"
-      >
-        <circle
-          cx="400"
-          cy="260"
-          r="210"
-          stroke="#9a4a1e"
-          strokeWidth="0.75"
-          strokeDasharray="4 6"
+      {/* World map background image centered behind the step cards */}
+      <div className="pointer-events-none absolute top-[58%] left-1/2 w-[660px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-20 sm:w-[820px] dark:opacity-95">
+        <Image
+          src="/images/World Map.png"
+          alt=""
+          width={1400}
+          height={1232}
+          className="h-auto w-full object-contain"
         />
-        <circle
-          cx="400"
-          cy="260"
-          r="150"
-          stroke="#9a4a1e"
-          strokeWidth="0.75"
-          strokeDasharray="3 5"
-        />
-        <circle cx="218" cy="175" r="5" fill="#c25e27" />
-        <circle cx="602" cy="300" r="6" fill="#c25e27" />
-        <circle cx="340" cy="445" r="4" fill="#c25e27" />
-      </svg>
+      </div>
 
       <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         {/* Top Centered Header */}
@@ -143,12 +124,12 @@ export function HowItWorksSection() {
           {steps.map((step) => (
             <Card
               key={step.roman}
-              className="relative overflow-visible rounded-xl border border-zinc-200 bg-white py-0 ring-0 transition-colors hover:border-orange-500/40 dark:border-[#7c4322]/45 dark:bg-[#141212]/95 dark:hover:border-[#9e572d]/75"
+              className="relative overflow-visible rounded-xl border border-zinc-200 bg-white/95 py-0 ring-0 transition-colors hover:border-orange-500/40 dark:border-[#7c4322]/45 dark:bg-[#141212]/90 dark:hover:border-[#9e572d]/75"
             >
-              {/* Subtle repeating circle texture fading softly toward the left */}
+              {/* Touching-circles texture creating 4-point stars between circles, fading left */}
               <div
-                style={cardDotPattern}
-                className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl [mask-image:linear-gradient(to_left,black_35%,transparent_92%)]"
+                style={cardCircleStarPattern}
+                className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl [mask-image:linear-gradient(to_left,black_30%,transparent_90%)]"
               />
 
               {/* Orange Roman Numeral Badge overlapping the left border */}
