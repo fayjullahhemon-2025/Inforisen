@@ -1,5 +1,6 @@
 import { HeroSection } from "@/components/HeroSection"
 import { Navbar } from "@/components/Navbar"
+import { PlatformStatsSection } from "@/components/PlatformStatsSection"
 
 export default function Home() {
   return (
@@ -7,6 +8,7 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
+        <PlatformStatsSection />
       </main>
     </div>
   )
