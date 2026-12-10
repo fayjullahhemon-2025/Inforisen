@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/HeroSection"
+import { HowItWorksSection } from "@/components/HowItWorksSection"
 import { Navbar } from "@/components/Navbar"
 import { PlatformStatsSection } from "@/components/PlatformStatsSection"
 import { ServicesSection } from "@/components/ServicesSection"
@@ -11,6 +12,7 @@ export default function Home() {
         <HeroSection />
         <PlatformStatsSection />
         <ServicesSection />
+        <HowItWorksSection />
       </main>
     </div>
   )
